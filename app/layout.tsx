@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { MantineProvider } from "@mantine/core";
 import QueryProvider from "@/provders/query.provider";
+import { Notifications } from "@mantine/notifications";
 
 
 const geistSans = Geist({
@@ -31,7 +32,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <QueryProvider>
-          <MantineProvider  >{children}</MantineProvider>
+          <MantineProvider  >
+            <Notifications position="top-right" />
+            {children}
+            
+            </MantineProvider>
         </QueryProvider>
       </body>
     </html>
